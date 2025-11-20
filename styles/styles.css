@@ -1,0 +1,53 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body{
+  background-color: black;
+  color: aliceblue;
+  height: 1000px;
+}
+#container {
+  margin: 0;
+  padding: 0;
+  height: 1000px;
+  overflow-y: scroll;
+  scroll-timeline: --square-timeline y;
+  /* Firefox supports the older "vertical" syntax */
+  scroll-timeline: --square-timeline vertical;
+  position: relative;
+  background-color: blueviolet;
+  border: 20px;
+}
+
+#square {
+  background-color: deeppink;
+  width: 100px;
+  height: 100px;
+  animation-name: rotateAnimation;
+  animation-duration: 2ms; /* Firefox requires this to apply the animation */
+  animation-timeline: --square-timeline;
+  position: absolute;
+  bottom: 0;
+  border: 20px ;
+  
+}
+
+#stretcher {
+  height: 2000px;
+  background: blue; 
+  border: 20px;
+  scrollbar-width: none; /* Firefox */
+-ms-overflow-style: none; /* IE and Edge */
+}
+
+@keyframes rotateAnimation {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
